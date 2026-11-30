@@ -13,6 +13,7 @@
 
 **CloudVault** is a cloud file storage and management system built with Next.js (App Router), TypeScript, Tailwind CSS, and Amazon S3 using the AWS SDK for JavaScript v3. 
 
+
 The application demonstrates key cloud computing principles:
 - **Decoupled Architecture**: Stateless compute layer interacting with a durable, managed cloud object store.
 - **Real Amazon S3 Persistence**: Files are not stored on local disks; they are persisted directly in private Amazon S3 buckets.
