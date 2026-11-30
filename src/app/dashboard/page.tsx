@@ -230,7 +230,8 @@ export default function UserDashboard() {
       result = result.filter(
         (f) =>
           f.originalName.toLowerCase().includes(lower) ||
-          f.key.toLowerCase().includes(lower)
+          f.key.toLowerCase().includes(lower) ||
+          (f.uploadedBy && f.uploadedBy.toLowerCase().includes(lower))
       );
     }
 
@@ -489,7 +490,7 @@ export default function UserDashboard() {
                       <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A8792]" />
                       <input
                         type="text"
-                        placeholder="Search files by name or object key..."
+                        placeholder="Search files by name, uploader, or object key..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full bg-[#F6F9FC] border border-[#E3EAF0] rounded-full pl-9 pr-4 py-2 text-xs text-[#29343D] placeholder:text-[#7A8792] focus:outline-none focus:bg-white focus:border-[#8CBCE8] focus:ring-2 focus:ring-[#D8EEFF] transition-all"

@@ -43,16 +43,12 @@ export async function GET(request: NextRequest) {
 
     let files = await listEnrichedS3Files({ sync: true });
 
-    // Scope listing strictly to the signed-in user unless the caller is admin-only
-    if (auth.user) {
-      files = files.filter((f) => isCallerFileOwner(f.uploadedBy, auth.user));
-    }
-
     if (search) {
       files = files.filter(
         (f) =>
           f.originalName.toLowerCase().includes(search) ||
-          f.key.toLowerCase().includes(search)
+          f.key.toLowerCase().includes(search) ||
+          (f.uploadedBy && f.uploadedBy.toLowerCase().includes(search))
       );
     }
 
@@ -112,7 +108,7 @@ export async function DELETE(request: NextRequest) {
   const { key } = parsedKey;
 
   try {
-    if (auth.user) {
+    if (!auth.isAdmin) {
       const info = await resolveCanonicalFileInfo(key);
       if (!info) {
         return NextResponse.json(

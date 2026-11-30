@@ -8,7 +8,6 @@ import {
 } from "@/lib/s3";
 import { resolveCanonicalFileInfo } from "@/lib/mongodb";
 import {
-  isCallerFileOwner,
   parseValidatedKeyParam,
   requireAuthenticatedCaller,
 } from "@/lib/requestAuth";
@@ -40,17 +39,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(
         { success: false, error: "Requested file was not found in storage." },
         { status: 404 }
-      );
-    }
-
-    if (!auth.isAdmin && !isCallerFileOwner(fileInfo.uploadedBy, auth.user)) {
-      return NextResponse.json(
-        {
-          success: false,
-          error:
-            "Permission denied: You can only download files that you have uploaded.",
-        },
-        { status: 403 }
       );
     }
 

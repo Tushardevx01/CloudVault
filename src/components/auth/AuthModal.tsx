@@ -392,7 +392,7 @@ export function AuthModal({
                     required
                     value={loginIdentifier}
                     onChange={(e) => setLoginIdentifier(e.target.value)}
-                    placeholder="e.g. aditya or name@gmail.com"
+                    placeholder="Enter your mail"
                     className="w-full bg-[#F6F9FC] border border-[#E3EAF0] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-[#263747] placeholder:text-[#718096] focus:outline-none focus:bg-white focus:border-[#78BCE8] focus:ring-2 focus:ring-[#DCEEFF] transition-all"
                   />
                 </div>
@@ -477,7 +477,7 @@ export function AuthModal({
                     required
                     value={signupUsername}
                     onChange={(e) => setSignupUsername(e.target.value)}
-                    placeholder="e.g. aditya_roy"
+                    placeholder="Enter your username"
                     className={`w-full bg-[#F6F9FC] border rounded-xl pl-10 pr-9 py-2.5 text-xs text-[#263747] placeholder:text-[#718096] focus:outline-none focus:bg-white focus:ring-2 transition-all ${
                       usernameStatus?.available === true
                         ? "border-[#72C99A] focus:border-[#72C99A] focus:ring-[#DDF3E4]"

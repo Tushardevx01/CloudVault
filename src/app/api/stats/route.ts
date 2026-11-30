@@ -5,10 +5,7 @@ import {
   getEffectiveRegion,
 } from "@/lib/s3";
 import { listEnrichedS3Files } from "@/lib/mongodb";
-import {
-  isCallerFileOwner,
-  requireAuthenticatedCaller,
-} from "@/lib/requestAuth";
+import { requireAuthenticatedCaller } from "@/lib/requestAuth";
 import { formatBytes } from "@/lib/utils";
 import { FileCategory, StorageStats } from "@/types/file";
 
@@ -57,11 +54,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    let files = await listEnrichedS3Files({ sync: true });
-
-    if (auth.user) {
-      files = files.filter((f) => isCallerFileOwner(f.uploadedBy, auth.user));
-    }
+    const files = await listEnrichedS3Files({ sync: true });
 
     let totalSizeBytes = 0;
     const catMap: Record<FileCategory, { count: number; sizeBytes: number }> = {
